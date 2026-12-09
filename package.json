@@ -1,0 +1,54 @@
+{
+  "name": "invoice-desk",
+  "productName": "Invoice Desk",
+  "version": "1.0.0",
+  "description": "Simple, secure invoice maker for Windows",
+  "author": "Your Company Name LLC",
+  "private": true,
+  "main": "electron/main.js",
+  "scripts": {
+    "build:ui": "vite build",
+    "start": "vite build && electron .",
+    "test": "node --test tests/services.test.js tests/features.test.js",
+    "dist": "vite build && electron-builder --win nsis"
+  },
+  "build": {
+    "appId": "com.yourcompany.invoicedesk",
+    "productName": "Invoice Desk",
+    "copyright": "Your Company Name LLC",
+    "files": [
+      "electron/**/*",
+      "dist/**/*",
+      "package.json"
+    ],
+    "directories": {
+      "output": "release",
+      "buildResources": "build"
+    },
+    "win": {
+      "target": "nsis"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Invoice Desk",
+      "deleteAppDataOnUninstall": false
+    }
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "sql.js": "^1.17.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^6.3.1",
+    "electron": "^45.6.1",
+    "electron-builder": "^26.18.0",
+    "lucide-react": "^1.89.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "vite": "^8.4.2"
+  }
+}

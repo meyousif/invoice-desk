@@ -1,0 +1,44 @@
+# installed packages and build output
+node_modules/
+dist/
+release/
+out/
+
+# databases and data copies (your real invoices, customers and users never go to GitHub)
+*.db
+*.db-journal
+*.sqlite
+*.sqlite3
+*.sqlite.tmp
+*.sqlite-journal
+safety-copies/
+backups/
+backup/
+*.bak
+
+# secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.pfx
+*.p12
+*recovery*key*
+
+# logs and test output
+*.log
+logs/
+npm-debug.log*
+smoke-out/
+smoke-log.txt
+failure.png
+test-results/
+coverage/
+
+# editor / system files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
