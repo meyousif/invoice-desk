@@ -2,23 +2,24 @@
   "name": "invoice-desk",
   "productName": "Invoice Desk",
   "version": "1.0.0",
-  "description": "Simple, secure invoice maker for Windows",
-  "author": "Your Company Name LLC",
+  "description": "Invoices and quotations for MI Paver Blocks",
+  "author": "MI Paver Blocks",
   "private": true,
   "main": "electron/main.js",
   "scripts": {
     "build:ui": "vite build",
     "start": "vite build && electron .",
-    "test": "node --test tests/services.test.js tests/features.test.js",
+    "test": "node --test tests/services.test.js tests/features.test.js tests/branding.test.js",
     "dist": "vite build && electron-builder --win nsis"
   },
   "build": {
     "appId": "com.yourcompany.invoicedesk",
     "productName": "Invoice Desk",
-    "copyright": "Your Company Name LLC",
+    "copyright": "Copyright © 2026 MI Paver Blocks",
     "files": [
       "electron/**/*",
       "dist/**/*",
+      "build/icon.ico",
       "package.json"
     ],
     "directories": {
@@ -26,17 +27,26 @@
       "buildResources": "build"
     },
     "win": {
-      "target": "nsis"
+      "target": [
+        "nsis"
+      ],
+      "icon": "build/icon.ico"
     },
     "nsis": {
       "oneClick": false,
       "perMachine": false,
       "allowToChangeInstallationDirectory": true,
-      "createDesktopShortcut": true,
+      "createDesktopShortcut": "always",
       "createStartMenuShortcut": true,
       "shortcutName": "Invoice Desk",
+      "uninstallDisplayName": "Invoice Desk",
+      "installerIcon": "build/icon.ico",
+      "uninstallerIcon": "build/icon.ico",
+      "installerHeaderIcon": "build/icon.ico",
+      "runAfterFinish": true,
       "deleteAppDataOnUninstall": false
-    }
+    },
+    "artifactName": "Invoice Desk Setup ${version}.${ext}"
   },
   "dependencies": {
     "bcryptjs": "^3.0.3",

@@ -102,7 +102,7 @@ function styles(orange, grey) {
   .page { display: flex; flex-direction: column; min-height: 266mm; }
   .head { display: grid; grid-template-columns: 1fr auto; gap: 20px; align-items: start; }
   .brand { display: flex; gap: 14px; align-items: flex-start; }
-  .brand img { max-width: 150px; max-height: 70px; object-fit: contain; }
+  .brand img { max-width: 160px; max-height: 92px; object-fit: contain; border-radius: 6px; } /* keeps its own shape */
   .company-name { font-size: 15pt; font-weight: 700; color: ${grey}; margin-bottom: 2px; }
   .company-lines { font-size: 8.8pt; color: #555; }
   .doc-side { text-align: right; }

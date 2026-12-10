@@ -3,16 +3,16 @@
 
 const { invalid } = require("../errors");
 const v = require("../validate");
-const { PLACEHOLDER_LOGO } = require("./placeholderLogo");
+const { DEFAULT_LOGO } = require("./defaultLogo");
 const { CURRENCIES, DEFAULT_CURRENCY, currencySymbol, currencyList } = require("../currencies");
 
 const DEFAULTS = {
-  companyName: "Your Company Name LLC",
+  companyName: "MI Paver Blocks",
   companyAddress: "123 Main Street\nYour City, ST 00000",
   companyPhone: "(000) 000-0000",
   companyEmail: "billing@yourcompany.example",
   companyWebsite: "",
-  logo: PLACEHOLDER_LOGO,
+  logo: DEFAULT_LOGO,
   accentColor: "#e8730c", // orange: PDF headings, lines and highlights
   darkColor: "#3a3a3a", // dark grey: PDF table header and company name
   currencyCode: DEFAULT_CURRENCY,

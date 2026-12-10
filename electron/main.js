@@ -6,6 +6,7 @@ const { app, BrowserWindow, ipcMain, session, dialog } = require("electron");
 const { Database } = require("./db/database");
 const { createServices } = require("./services");
 const { registerIpc } = require("./ipc");
+const { APP_ICON, APP_ID } = require("./paths");
 
 let mainWindow = null;
 
@@ -19,6 +20,7 @@ function createWindow() {
     minWidth: 1024,
     minHeight: 700,
     title: "Invoice Desk",
+    icon: APP_ICON,
     backgroundColor: "#f3f5f9",
     show: false,
     webPreferences: {
@@ -44,6 +46,8 @@ function createWindow() {
 
 // A developer/test data folder also gets its own browser profile, so a test copy can run next to the real app.
 if (!app.isPackaged && process.env.INVOICEDESK_DATA_DIR) app.setPath("userData", process.env.INVOICEDESK_DATA_DIR);
+
+app.setAppUserModelId(APP_ID);
 
 if (!app.requestSingleInstanceLock()) {
   app.quit();

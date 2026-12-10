@@ -39,7 +39,7 @@ You may see yellow "WARN" lines. They are normal. Red "ERR!" lines are a problem
 npm test
 ```
 
-You should see `# pass 54` and `# fail 0` near the end.
+You should see `# pass 59` and `# fail 0` near the end.
 
 ### Step 5: Build the installer
 
@@ -128,5 +128,10 @@ typed is lost. You can change the minutes in Settings. You can also click **Lock
 * **Click-through check (developer only):** set `INVOICEDESK_DATA_DIR` and `INVOICEDESK_SMOKE_DIR` to two empty
   folders and run `npx electron .`. The app clicks through every screen, saves screenshots and a sample PDF into
   the smoke folder and writes `smoke-log.txt`. Both variables are ignored by the installed app.
-* **Not done yet:** code signing (removes the "Windows protected your PC" box; needs a paid certificate), a
-  custom app icon (put a 256x256 `icon.png` in a `build/` folder and rebuild), automatic updates.
+* **Logo and icons:** the MI Paver Blocks logo is `build/logo.png`. After changing it, run
+  `npx electron tools/make-icons.js` to remake `build/icon.ico` (16 to 256 px, the "MI" mark on white), the
+  pictures in `src/assets/` and `electron/assets/default-logo.jpg`, then `npm run dist`.
+* **Uninstall / update keep the data:** the installer never deletes `%APPDATA%\Invoice Desk`. Keep
+  `productName` and `build.appId` in `package.json` unchanged so a new installer updates the old one.
+* **Not done yet:** code signing (removes the "Windows protected your PC" box; needs a paid certificate),
+  automatic updates.

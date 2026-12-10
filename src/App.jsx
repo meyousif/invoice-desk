@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { Lock, LogOut, FileText } from "lucide-react";
+import { Lock, LogOut } from "lucide-react";
 import { call, onSessionProblem } from "./lib/api";
 import { useIdleLock } from "./lib/useIdleLock";
 import { AppContext, useConfirmDialog, useToast } from "./components/ui.jsx";
@@ -13,6 +13,7 @@ import PastQuotations from "./screens/PastQuotations.jsx";
 import ActivityLog from "./screens/ActivityLog.jsx";
 import Customers from "./screens/Customers.jsx";
 import Settings from "./screens/Settings.jsx";
+import markUrl from "./assets/mi-mark.png";
 
 export default function App() {
   const [status, setStatus] = useState(null); // { needsSetup, user, locked }
@@ -84,9 +85,7 @@ export default function App() {
       <div className="app-shell" hidden={status.locked} aria-hidden={status.locked}>
         <header className="topbar">
           <button className="brand" onClick={() => setView({ name: "dashboard" })} title="Go to the home screen">
-            <span className="brand-mark">
-              <FileText size={22} />
-            </span>
+            <img className="brand-mark" src={markUrl} alt="MI Paver Blocks" width="256" height="256" />
             <span>
               <strong>Invoice Desk</strong>
               <small>{settings?.companyName || ""}</small>
